@@ -324,9 +324,14 @@ else:
 # Email / OTP / notifications (development adapters are safe defaults)
 # ---------------------------------------------------------------------------
 EMAIL_BACKEND = env(
-    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+    "EMAIL_BACKEND",
+    "config.email_backend.ResendEmailBackend"
 )
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "LifeLink AI <no-reply@lifelink.local>")
+
+DEFAULT_FROM_EMAIL = env(
+    "DEFAULT_FROM_EMAIL",
+    "LifeLink AI <onboarding@resend.dev>"
+)
 FRONTEND_BASE_URL = env("FRONTEND_BASE_URL", "http://localhost:3000")
 OTP_PROVIDER = env("OTP_PROVIDER", "mock")  # mock | twilio | msg91
 NOTIFICATION_EMAIL_ENABLED = env_bool("NOTIFICATION_EMAIL_ENABLED", True)
