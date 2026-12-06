@@ -108,6 +108,7 @@ TEMPLATES = [
 # ---------------------------------------------------------------------------
 # Database: PostgreSQL (PostGIS in production) with a SQLite dev fallback.
 # ---------------------------------------------------------------------------
+
 if env("DB_ENGINE", "sqlite") == "postgres":
     DATABASES = {
         "default": {
@@ -118,7 +119,13 @@ if env("DB_ENGINE", "sqlite") == "postgres":
             "HOST": env("POSTGRES_HOST", "localhost"),
             "PORT": env("POSTGRES_PORT", "5432"),
             "CONN_MAX_AGE": 60,
-            "OPTIONS": {"connect_timeout": 5},
+            "OPTIONS": {
+                "connect_timeout": 10,
+                "sslmode": env("POSTGRES_SSLMODE", "prefer"),
+                "channel_binding": env(
+                    "POSTGRES_CHANNEL_BINDING", "prefer"
+                ),
+            },
         }
     }
 else:
@@ -128,6 +135,7 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
+
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "accounts.User"
