@@ -1,0 +1,24 @@
+{
+  "name": "LifeLink AI",
+  "short_name": "LifeLink",
+  "description": "Coordinate blood donation, verified requests, donor matching and blood inventory.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#DC2626",
+  "orientation": "portrait-primary",
+  "categories": ["health", "medical", "social"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Open requests", "url": "/requests" },
+    { "name": "Book appointment", "url": "/appointments" },
+    { "name": "Ask assistant", "url": "/assistant" }
+  ]
+}

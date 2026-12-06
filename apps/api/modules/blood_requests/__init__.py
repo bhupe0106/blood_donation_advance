@@ -1,0 +1,1 @@
+"""Blood requests app."""

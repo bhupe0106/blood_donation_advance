@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+apps/api/media/
+apps/api/staticfiles/
+*.log
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+apps/web/tsconfig.tsbuildinfo
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!**/env/*.env.example
+!apps/web/.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tooling
+*.local
+
+# AI coding tool local data
+.refact/
