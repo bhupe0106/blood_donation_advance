@@ -325,12 +325,12 @@ else:
 # ---------------------------------------------------------------------------
 EMAIL_BACKEND = env(
     "EMAIL_BACKEND",
-    "config.email_backend.ResendEmailBackend"
+    "config.brevo_email_backend.BrevoEmailBackend"
 )
 
 DEFAULT_FROM_EMAIL = env(
     "DEFAULT_FROM_EMAIL",
-    "LifeLink AI <onboarding@resend.dev>"
+    "LifeLink AI <bhupe8754871539@gmail.com>"
 )
 FRONTEND_BASE_URL = env("FRONTEND_BASE_URL", "http://localhost:3000")
 OTP_PROVIDER = env("OTP_PROVIDER", "mock")  # mock | twilio | msg91
