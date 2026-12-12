@@ -392,7 +392,7 @@ export function StatCard({
       <CardContent className="flex items-start justify-between gap-4 p-5">
         <div className="space-y-1">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-          <p className="text-3xl font-bold tracking-tight">{value}</p>
+          <div className="text-3xl font-bold tracking-tight">{value}</div>
           {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
         </div>
         {icon ? <span className={cn("rounded-xl p-2.5", tones[tone])}>{icon}</span> : null}

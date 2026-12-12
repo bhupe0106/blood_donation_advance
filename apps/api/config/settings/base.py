@@ -343,11 +343,27 @@ DEV_EXPOSE_VERIFICATION_TOKENS = env_bool("DEV_EXPOSE_VERIFICATION_TOKENS", DEBU
 # ---------------------------------------------------------------------------
 # AI / assistant
 # ---------------------------------------------------------------------------
-ASSISTANT_LLM_ENABLED = env_bool("ASSISTANT_LLM_ENABLED", False)
-ASSISTANT_LLM_BASE_URL = env("ASSISTANT_LLM_BASE_URL", "http://localhost:11434")
-ASSISTANT_LLM_MODEL = env("ASSISTANT_LLM_MODEL", "llama3.1:8b")
-ASSISTANT_MIN_ANSWER_SCORE = float(env("ASSISTANT_MIN_ANSWER_SCORE", "0.08"))
 
+ASSISTANT_LLM_ENABLED = env_bool(
+    "ASSISTANT_LLM_ENABLED", False
+)
+
+ASSISTANT_LLM_BASE_URL = env(
+    "ASSISTANT_LLM_BASE_URL",
+    "https://api.groq.com/openai/v1"
+)
+
+ASSISTANT_LLM_MODEL = env(
+    "ASSISTANT_LLM_MODEL", ""
+)
+
+ASSISTANT_LLM_API_KEY = env(
+    "ASSISTANT_LLM_API_KEY", ""
+)
+
+ASSISTANT_MIN_ANSWER_SCORE = float(
+    env("ASSISTANT_MIN_ANSWER_SCORE", "0.25")
+)
 # ---------------------------------------------------------------------------
 # Platform rules
 # ---------------------------------------------------------------------------
